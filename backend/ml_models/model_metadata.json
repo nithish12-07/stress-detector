@@ -1,0 +1,723 @@
+{
+  "project_name": "Student Stress Level Prediction System",
+  "trained_at": "2026-12-22T16:13:53.404698+00:00",
+  "dataset": {
+    "filename": "StressLevelDataset.csv",
+    "path": "dataset/StressLevelDataset.csv",
+    "total_records": 1100,
+    "train_records": 880,
+    "test_records": 220,
+    "feature_count": 20,
+    "numeric_feature_count": 20,
+    "categorical_feature_count": 0,
+    "missing_values_before_imputation": {},
+    "target_column": "stress_level",
+    "target_classes": [
+      "0",
+      "1",
+      "2"
+    ],
+    "target_mapping": {
+      "0": "0",
+      "1": "1",
+      "2": "2"
+    },
+    "target_label_note": "Target class labels are preserved directly from the raw CSV column 'stress_level'. No unverified clinical text labels are assumed.",
+    "class_distribution": {
+      "0": 373,
+      "1": 358,
+      "2": 369
+    },
+    "imbalance_ratio": 1.042,
+    "class_balancing_used": false
+  },
+  "feature_order": [
+    "anxiety_level",
+    "self_esteem",
+    "mental_health_history",
+    "depression",
+    "headache",
+    "blood_pressure",
+    "sleep_quality",
+    "breathing_problem",
+    "noise_level",
+    "living_conditions",
+    "safety",
+    "basic_needs",
+    "academic_performance",
+    "study_load",
+    "teacher_student_relationship",
+    "future_career_concerns",
+    "social_support",
+    "peer_pressure",
+    "extracurricular_activities",
+    "bullying"
+  ],
+  "numeric_features": [
+    "anxiety_level",
+    "self_esteem",
+    "mental_health_history",
+    "depression",
+    "headache",
+    "blood_pressure",
+    "sleep_quality",
+    "breathing_problem",
+    "noise_level",
+    "living_conditions",
+    "safety",
+    "basic_needs",
+    "academic_performance",
+    "study_load",
+    "teacher_student_relationship",
+    "future_career_concerns",
+    "social_support",
+    "peer_pressure",
+    "extracurricular_activities",
+    "bullying"
+  ],
+  "categorical_features": [],
+  "feature_schema": [
+    {
+      "name": "anxiety_level",
+      "label": "How would you rate your current anxiety level?",
+      "description": "Self-reported anxiety score on the dataset scale.",
+      "section": "Mental & Emotional Well-Being",
+      "dtype": "int",
+      "input_type": "slider",
+      "required": true,
+      "min": 0,
+      "max": 21,
+      "step": 1,
+      "options": null,
+      "default": 11
+    },
+    {
+      "name": "self_esteem",
+      "label": "How would you rate your self-esteem?",
+      "description": "Higher values represent stronger self-esteem on the dataset scale.",
+      "section": "Mental & Emotional Well-Being",
+      "dtype": "int",
+      "input_type": "slider",
+      "required": true,
+      "min": 0,
+      "max": 30,
+      "step": 1,
+      "options": null,
+      "default": 19
+    },
+    {
+      "name": "mental_health_history",
+      "label": "Do you have a history of mental health challenges?",
+      "description": "Binary indicator from the dataset (0 = No, 1 = Yes).",
+      "section": "Mental & Emotional Well-Being",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "options": [
+        0,
+        1
+      ],
+      "default": 0
+    },
+    {
+      "name": "depression",
+      "label": "How strongly have you experienced feelings of depression?",
+      "description": "Self-reported score on the dataset scale.",
+      "section": "Mental & Emotional Well-Being",
+      "dtype": "int",
+      "input_type": "slider",
+      "required": true,
+      "min": 0,
+      "max": 27,
+      "step": 1,
+      "options": null,
+      "default": 12
+    },
+    {
+      "name": "headache",
+      "label": "How frequently do you experience headaches?",
+      "description": "Frequency rating on the dataset scale.",
+      "section": "Physical Health & Sleep",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "default": 3
+    },
+    {
+      "name": "blood_pressure",
+      "label": "What is your blood pressure level category?",
+      "description": "Categorical rating recorded in the dataset (1 to 3).",
+      "section": "Physical Health & Sleep",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "options": [
+        1,
+        2,
+        3
+      ],
+      "default": 2
+    },
+    {
+      "name": "sleep_quality",
+      "label": "How would you rate your overall sleep quality?",
+      "description": "Quality rating on the dataset scale.",
+      "section": "Physical Health & Sleep",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "default": 2
+    },
+    {
+      "name": "breathing_problem",
+      "label": "How frequently do you experience breathing problems?",
+      "description": "Frequency rating on the dataset scale.",
+      "section": "Physical Health & Sleep",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "default": 3
+    },
+    {
+      "name": "noise_level",
+      "label": "How high is the noise level in your living/study environment?",
+      "description": "Environmental noise rating on the dataset scale.",
+      "section": "Environment & Basic Needs",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "default": 3
+    },
+    {
+      "name": "living_conditions",
+      "label": "How comfortable are your current living conditions?",
+      "description": "Living environment rating on the dataset scale.",
+      "section": "Environment & Basic Needs",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "default": 2
+    },
+    {
+      "name": "safety",
+      "label": "How safe do you feel in your daily environment?",
+      "description": "Perceived safety rating on the dataset scale.",
+      "section": "Environment & Basic Needs",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "default": 2
+    },
+    {
+      "name": "basic_needs",
+      "label": "How well are your basic daily needs being met?",
+      "description": "Basic needs fulfillment rating on the dataset scale.",
+      "section": "Environment & Basic Needs",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "default": 3
+    },
+    {
+      "name": "academic_performance",
+      "label": "How would you rate your recent academic performance?",
+      "description": "Academic performance rating on the dataset scale.",
+      "section": "Academic Factors",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "default": 2
+    },
+    {
+      "name": "study_load",
+      "label": "How heavy is your current study load?",
+      "description": "Workload intensity rating on the dataset scale.",
+      "section": "Academic Factors",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "default": 2
+    },
+    {
+      "name": "teacher_student_relationship",
+      "label": "How supportive is your teacher-student relationship?",
+      "description": "Relationship quality rating on the dataset scale.",
+      "section": "Academic Factors",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "default": 2
+    },
+    {
+      "name": "future_career_concerns",
+      "label": "How concerned are you about your future career?",
+      "description": "Concern level rating on the dataset scale.",
+      "section": "Academic Factors",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "default": 2
+    },
+    {
+      "name": "social_support",
+      "label": "How much social support do you receive?",
+      "description": "Social support rating on the dataset scale.",
+      "section": "Social & Campus Life",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "options": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "default": 2
+    },
+    {
+      "name": "peer_pressure",
+      "label": "How much peer pressure do you experience?",
+      "description": "Peer pressure rating on the dataset scale.",
+      "section": "Social & Campus Life",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "default": 2
+    },
+    {
+      "name": "extracurricular_activities",
+      "label": "How involved/burdened are you with extracurricular activities?",
+      "description": "Extracurricular level rating on the dataset scale.",
+      "section": "Social & Campus Life",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "default": 2
+    },
+    {
+      "name": "bullying",
+      "label": "To what extent have you experienced bullying?",
+      "description": "Bullying experience rating on the dataset scale.",
+      "section": "Social & Campus Life",
+      "dtype": "int",
+      "input_type": "radio",
+      "required": true,
+      "min": 0,
+      "max": 5,
+      "step": 1,
+      "options": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "default": 3
+    }
+  ],
+  "selected_model": "Support Vector Machine (SVM)",
+  "selected_model_metrics": {
+    "accuracy": 0.8773,
+    "precision_weighted": 0.8773,
+    "recall_weighted": 0.8773,
+    "f1_weighted": 0.8771,
+    "precision_macro": 0.8775,
+    "recall_macro": 0.8776,
+    "f1_macro": 0.8774
+  },
+  "model_comparison": [
+    {
+      "model_name": "Logistic Regression",
+      "accuracy": 0.8818,
+      "precision_weighted": 0.8816,
+      "recall_weighted": 0.8818,
+      "f1_weighted": 0.8817,
+      "precision_macro": 0.8818,
+      "recall_macro": 0.8821,
+      "f1_macro": 0.882,
+      "confusion_matrix": [
+        [
+          63,
+          5,
+          6
+        ],
+        [
+          3,
+          66,
+          3
+        ],
+        [
+          7,
+          2,
+          65
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.863013698630137,
+          "recall": 0.8513513513513513,
+          "f1-score": 0.8571428571428571,
+          "support": 74.0
+        },
+        "1": {
+          "precision": 0.9041095890410958,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.9103448275862069,
+          "support": 72.0
+        },
+        "2": {
+          "precision": 0.8783783783783784,
+          "recall": 0.8783783783783784,
+          "f1-score": 0.8783783783783784,
+          "support": 74.0
+        },
+        "accuracy": 0.8818181818181818,
+        "macro avg": {
+          "precision": 0.8818338886832038,
+          "recall": 0.8821321321321322,
+          "f1-score": 0.8819553543691475,
+          "support": 220.0
+        },
+        "weighted avg": {
+          "precision": 0.8816313823163139,
+          "recall": 0.8818181818181818,
+          "f1-score": 0.8816972682489924,
+          "support": 220.0
+        }
+      }
+    },
+    {
+      "model_name": "Decision Tree",
+      "accuracy": 0.8545,
+      "precision_weighted": 0.8559,
+      "recall_weighted": 0.8545,
+      "f1_weighted": 0.8542,
+      "precision_macro": 0.8556,
+      "recall_macro": 0.855,
+      "f1_macro": 0.8543,
+      "confusion_matrix": [
+        [
+          59,
+          8,
+          7
+        ],
+        [
+          6,
+          65,
+          1
+        ],
+        [
+          4,
+          6,
+          64
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.855072463768116,
+          "recall": 0.7972972972972973,
+          "f1-score": 0.8251748251748252,
+          "support": 74.0
+        },
+        "1": {
+          "precision": 0.8227848101265823,
+          "recall": 0.9027777777777778,
+          "f1-score": 0.8609271523178808,
+          "support": 72.0
+        },
+        "2": {
+          "precision": 0.8888888888888888,
+          "recall": 0.8648648648648649,
+          "f1-score": 0.8767123287671232,
+          "support": 74.0
+        },
+        "accuracy": 0.8545454545454545,
+        "macro avg": {
+          "precision": 0.8555820542611957,
+          "recall": 0.85497997997998,
+          "f1-score": 0.8542714354199431,
+          "support": 220.0
+        },
+        "weighted avg": {
+          "precision": 0.8558802110260558,
+          "recall": 0.8545454545454545,
+          "f1-score": 0.8542109289026891,
+          "support": 220.0
+        }
+      }
+    },
+    {
+      "model_name": "Random Forest",
+      "accuracy": 0.8909,
+      "precision_weighted": 0.8925,
+      "recall_weighted": 0.8909,
+      "f1_weighted": 0.8909,
+      "precision_macro": 0.8924,
+      "recall_macro": 0.8911,
+      "f1_macro": 0.891,
+      "confusion_matrix": [
+        [
+          63,
+          4,
+          7
+        ],
+        [
+          2,
+          66,
+          4
+        ],
+        [
+          3,
+          4,
+          67
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.9264705882352942,
+          "recall": 0.8513513513513513,
+          "f1-score": 0.8873239436619719,
+          "support": 74.0
+        },
+        "1": {
+          "precision": 0.8918918918918919,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.9041095890410958,
+          "support": 72.0
+        },
+        "2": {
+          "precision": 0.8589743589743589,
+          "recall": 0.9054054054054054,
+          "f1-score": 0.881578947368421,
+          "support": 74.0
+        },
+        "accuracy": 0.8909090909090909,
+        "macro avg": {
+          "precision": 0.8924456130338484,
+          "recall": 0.8911411411411411,
+          "f1-score": 0.8910041600238295,
+          "support": 220.0
+        },
+        "weighted avg": {
+          "precision": 0.8924506468624115,
+          "recall": 0.8909090909090909,
+          "f1-score": 0.8908850197600362,
+          "support": 220.0
+        }
+      }
+    },
+    {
+      "model_name": "Support Vector Machine (SVM)",
+      "accuracy": 0.8773,
+      "precision_weighted": 0.8773,
+      "recall_weighted": 0.8773,
+      "f1_weighted": 0.8771,
+      "precision_macro": 0.8775,
+      "recall_macro": 0.8776,
+      "f1_macro": 0.8774,
+      "confusion_matrix": [
+        [
+          62,
+          3,
+          9
+        ],
+        [
+          4,
+          66,
+          2
+        ],
+        [
+          5,
+          4,
+          65
+        ]
+      ],
+      "classification_report": {
+        "0": {
+          "precision": 0.8732394366197183,
+          "recall": 0.8378378378378378,
+          "f1-score": 0.8551724137931035,
+          "support": 74.0
+        },
+        "1": {
+          "precision": 0.9041095890410958,
+          "recall": 0.9166666666666666,
+          "f1-score": 0.9103448275862069,
+          "support": 72.0
+        },
+        "2": {
+          "precision": 0.8552631578947368,
+          "recall": 0.8783783783783784,
+          "f1-score": 0.8666666666666667,
+          "support": 74.0
+        },
+        "accuracy": 0.8772727272727273,
+        "macro avg": {
+          "precision": 0.8775373945185169,
+          "recall": 0.8776276276276276,
+          "f1-score": 0.8773946360153256,
+          "support": 220.0
+        },
+        "weighted avg": {
+          "precision": 0.8772958291137664,
+          "recall": 0.8772727272727273,
+          "f1-score": 0.8770950888192268,
+          "support": 220.0
+        }
+      }
+    }
+  ]
+}
