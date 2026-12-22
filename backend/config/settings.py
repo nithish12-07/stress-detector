@@ -19,6 +19,16 @@ ALLOWED_HOSTS = [
     for h in os.getenv("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1").split(",")
     if h.strip()
 ]
+railway_domain = os.getenv("RAILWAY_PUBLIC_DOMAIN", "").strip()
+if railway_domain:
+    ALLOWED_HOSTS.append(railway_domain)
+if os.getenv("RAILWAY_ENVIRONMENT") or os.getenv("PORT"):
+    if ".up.railway.app" not in ALLOWED_HOSTS:
+        ALLOWED_HOSTS.append(".up.railway.app")
+
+CSRF_TRUSTED_ORIGINS = [
+    f"https://{railway_domain}" if railway_domain else "http://localhost:8000"
+]
 
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
@@ -33,6 +43,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
+    "whitenoise.middleware.WhiteNoiseMiddleware",
     "django.middleware.common.CommonMiddleware",
 ]
 
@@ -54,7 +65,7 @@ WSGI_APPLICATION = "config.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "NAME": Path(os.getenv("SQLITE_DB_PATH", str(BASE_DIR / "db.sqlite3"))),
     }
 }
 
@@ -64,6 +75,18 @@ USE_I18N = False
 USE_TZ = True
 
 STATIC_URL = "/static/"
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+# Built React frontend directory (populated in production Docker image)
+FRONTEND_DIST_DIR = PROJECT_ROOT / "frontend_dist"
+if not FRONTEND_DIST_DIR.exists():
+    alt_dist = PROJECT_ROOT / "frontend" / "dist"
+    if alt_dist.exists():
+        FRONTEND_DIST_DIR = alt_dist
+
+if FRONTEND_DIST_DIR.exists():
+    WHITENOISE_ROOT = FRONTEND_DIST_DIR
+
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
 CORS_ALLOWED_ORIGINS = [
@@ -73,6 +96,8 @@ CORS_ALLOWED_ORIGINS = [
     ).split(",")
     if origin.strip()
 ]
+if railway_domain:
+    CORS_ALLOWED_ORIGINS.append(f"https://{railway_domain}")
 CORS_ALLOW_CREDENTIALS = True
 
 REST_FRAMEWORK = {

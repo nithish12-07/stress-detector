@@ -6,6 +6,10 @@ django-cors-headers>=4.4,<5.0
 python-dotenv>=1.0,<2.0
 PyJWT>=2.9,<3.0
 
+# Production WSGI & Static Files
+gunicorn>=22.0,<24.0
+whitenoise>=6.7,<7.0
+
 # Security / Password Hashing
 bcrypt>=4.2,<5.0
 

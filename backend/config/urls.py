@@ -1,15 +1,15 @@
-"""URL configuration for Student Stress Level Prediction System API."""
+"""URL configuration for Student Stress Level Prediction System API and SPA frontend."""
 
-from django.http import JsonResponse
-from django.urls import include, path
+from django.conf import settings
+from django.http import FileResponse, JsonResponse
+from django.urls import include, path, re_path
 
 
-def api_root(_request):
+def api_info(_request):
     return JsonResponse(
         {
             "status": "ok",
             "service": "Student Stress Level Prediction System API",
-            "frontend_url": "http://127.0.0.1:5173",
             "endpoints": {
                 "health": "/api/health/",
                 "model_info": "/api/model/info/",
@@ -32,11 +32,19 @@ def health_check(_request):
     return JsonResponse({"status": "ok", "service": "Student Stress Level Prediction API"})
 
 
+def serve_spa(_request, resource_path=""):
+    index_file = settings.FRONTEND_DIST_DIR / "index.html"
+    if index_file.is_file():
+        return FileResponse(open(index_file, "rb"), content_type="text/html; charset=utf-8")
+    return api_info(_request)
+
+
 urlpatterns = [
-    path("", api_root, name="api-root"),
+    path("api/", api_info, name="api-root"),
     path("api/health/", health_check, name="health-check"),
     path("api/auth/", include("accounts.urls")),
     path("api/assessments/", include("assessments.urls")),
     path("api/analytics/", include("analytics.urls")),
     path("api/model/", include("analytics.model_urls")),
+    re_path(r"^(?!api/).*$", serve_spa, name="spa-catchall"),
 ]
