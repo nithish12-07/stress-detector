@@ -34,6 +34,9 @@ pnpm-debug.log*
 backend/ml_models/*.png
 .ipynb_checkpoints/
 
+# Netlify
+.netlify/
+
 # IDE & OS
 .vscode/
 .idea/
